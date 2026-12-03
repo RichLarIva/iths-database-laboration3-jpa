@@ -3,6 +3,8 @@ package tech.larssonivarsson.richard.ithsdatabaselaboration3jpa.model;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 @Entity
@@ -19,6 +21,8 @@ public class Person {
     private LocalDate dob;
     private Double income;
 
+    @OneToMany(mappedBy = "person", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
+    private List<Task> tasks = new ArrayList<>();
     //endregion
 
     //region Constructors
@@ -34,6 +38,11 @@ public class Person {
     //endregion
 
     //region Methods & Getters
+
+    public void addTask(Task task) {
+        tasks.add(task);
+        task.setPerson(this);
+    }
 
     public Integer getId() {
         return id;
@@ -53,6 +62,10 @@ public class Person {
 
     public Double getIncome() {
         return income;
+    }
+
+    public List<Task> getTasks() {
+        return tasks;
     }
 
     @Override
