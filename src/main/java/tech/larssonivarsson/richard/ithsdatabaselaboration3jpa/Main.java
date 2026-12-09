@@ -97,7 +97,7 @@ public class Main implements CommandLineRunner {
     }
 
     private void addTaskToPerson() {
-        Integer id = readInt("Enter person ID: ");
+        Long id = readLong("Enter person ID: ");
         Optional<Person> optionalPerson = personRepository.findById(id);
 
         if (optionalPerson.isEmpty()) {
@@ -113,7 +113,7 @@ public class Main implements CommandLineRunner {
     }
 
     private void showPersonWithTasks() {
-        Integer id = readInt("Enter person ID: ");
+        Long id = readLong("Enter person ID: ");
         Optional<Person> optionalPerson = personRepository.findById(id);
 
         if (optionalPerson.isEmpty()) {
@@ -137,7 +137,7 @@ public class Main implements CommandLineRunner {
     }
 
     private void deletePerson() {
-        Integer id = readInt("Enter person ID to delete: ");
+        Long id = readLong("Enter person ID to delete: ");
         Optional<Person> optionalPerson = personRepository.findById(id);
 
         if (optionalPerson.isEmpty()) {
@@ -161,12 +161,12 @@ public class Main implements CommandLineRunner {
         }
     }
 
-    private Integer readInt(String prompt) {
+    private Long readLong(String prompt) {
         while (true) {
             String input = IO.readln(prompt);
             if (input != null) {
                 try {
-                    return Integer.parseInt(input.trim());
+                    return Long.parseLong(input.trim());
                 }
                 catch (NumberFormatException ignored) {
                 }
