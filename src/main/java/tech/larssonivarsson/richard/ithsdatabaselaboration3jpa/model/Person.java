@@ -44,7 +44,7 @@ public class Person {
         task.setPerson(this);
     }
 
-    public Integer getId() {
+    public Long getId() {
         return id;
     }
 

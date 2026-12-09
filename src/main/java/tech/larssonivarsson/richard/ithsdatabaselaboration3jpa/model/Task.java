@@ -27,7 +27,7 @@ public class Task {
     //endregion
 
     //region Getters, Setters, and toString()
-    public Integer getId() {
+    public Long getId() {
         return id;
     }
 
